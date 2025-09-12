@@ -115,11 +115,9 @@ class BaseClient(object):
         removes None values.
         """
         params = {}
-        for kwarg, value in six.iteritems(kwargs):
-            if value is None:
-                continue
-            else:
-                params[kwarg] = cls._serialize_value(value)
+        for key, value in kwargs.items():
+            if value is not None:
+                params[key] = cls._serialize_value(value)
         return params
 
     @classmethod

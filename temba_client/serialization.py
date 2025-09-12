@@ -133,14 +133,11 @@ class ObjectField(TembaField):
 
 
 class ObjectListField(ObjectField):
-    def deserialize(self, value):
-        if not isinstance(value, list):
-            raise TembaSerializationException("Value '%s' field is not a list" % six.text_type(value))
 
-        return self.item_class.deserialize_list(value)
+    def deserialize(self, value):
+        """TODO: Implement this function"""
+        pass
 
     def serialize(self, value):
-        if not isinstance(value, list):
-            raise TembaSerializationException("Value '%s' field is not a list" % six.text_type(value))
-
-        return [self.item_class.serialize(item) for item in value]
+        """TODO: Implement this function"""
+        pass
