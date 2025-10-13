@@ -33,7 +33,6 @@ class TembaObject(object):
 
     @classmethod
     def deserialize(cls, item):
-        instance = cls()
 
         for attr_name, field in six.iteritems(cls._get_fields()):
             field_source = field.src if field.src else attr_name
@@ -48,6 +47,7 @@ class TembaObject(object):
             setattr(instance, attr_name, attr_value)
 
         return instance
+        instance = cls()
 
     @classmethod
     def deserialize_list(cls, item_list):
