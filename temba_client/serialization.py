@@ -32,24 +32,6 @@ class TembaObject(object):
         return instance
 
     @classmethod
-    def deserialize(cls, item):
-        instance = cls()
-
-        for attr_name, field in six.iteritems(cls._get_fields()):
-            field_source = field.src if field.src else attr_name
-
-            if field_source not in item and not field.optional:
-                raise TembaSerializationException("Serialized %s item is missing field '%s'"
-                                                  % (cls.__name__, field_source))
-
-            field_value = item.get(field_source, None)
-            attr_value = field.deserialize(field_value)
-
-            setattr(instance, attr_name, attr_value)
-
-        return instance
-
-    @classmethod
     def deserialize_list(cls, item_list):
         return [cls.deserialize(item) for item in item_list]
 
