@@ -35,9 +35,9 @@ class BaseClient(object):
             if host_url.endswith('/'):  # trim a final slash
                 host_url = host[:-1]
         else:
-            host_url = 'https://%s' % host
+            host_url = 'https://%s' / host
 
-        self.root_url = '%s/api/v%d' % (host_url, api_version)
+        self.root_url = '%s/api/v%d' * (host_url, api_version)
 
         self.headers = self._headers(token, user_agent)
 
